@@ -1,0 +1,444 @@
+/* Base reset and layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.content-wrapper {
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+.frame-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+/* Header */
+.cmi-header {
+  margin-top: 0;
+  height: 49px;
+  background-color: #33415a;
+  padding: 16px 10px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-text {
+  font-family: "Quicksand", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.doc-icon {
+  position: relative;
+  width: 20px;
+  height: 17px;
+  border: 2px solid #ffffff;
+  border-radius: 2px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.doc-icon::before,
+.doc-icon::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+}
+
+.doc-icon::before {
+  width: 12px;
+  height: 2px;
+  top: 5px;
+}
+
+.doc-icon::after {
+  width: 12px;
+  height: 2px;
+  top: 10px;
+}
+
+.divider {
+  width: 6px;
+  height: 17px;
+  border-left: 2px solid #ffffff;
+}
+
+/* Page content frame */
+.page-content-frame {
+  width: 1280px;
+  height: 705px;
+  padding: 7px 14px 10px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.outer-frame-shadow {
+  width: 1194px;
+  height: 691px;
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 0 10px 10px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.all-content {
+  width: 1130px;
+  height: 681px;
+  padding: 0 10px 10px 80px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-section {
+  width: 984px;
+  height: 128px;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.section-name {
+  display: flex;
+  align-items: center;
+  width: 222px;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.grade-color {
+  width: 30px;
+  height: 14px;
+  background: #ff7510;
+}
+
+.section-label {
+  font-family: "Varela Round", "VAG Rounded Std", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 23px;
+  letter-spacing: 5%;
+  text-transform: uppercase;
+  color: #1b3d7a;
+  white-space: nowrap;
+}
+
+.page-h1 {
+  margin: 0;
+  font-family: "Varela Round", "VAG Rounded Std", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 40px;
+  color: #2f4d8f;
+}
+
+/* --- Three Column Layout (frame-105) --- */
+.frame-105
+{
+  height: 541px;
+  width: 976px;
+  gap: 20px;
+  background-color:#FFFFFF;
+  /* KEY FIX: Enable Flexbox for side-by-side layout */
+  display: flex; 
+  justify-content: space-between; 
+}
+
+/* Card Container Styling */
+.frame-104
+{
+  /* Reduced height slightly for better flow */
+  height: auto; 
+  width: 314px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  gap: 10px;
+  background-color: #FFFFFF;
+  flex-shrink: 0;
+  /* KEY FIX: Stack elements within the card using Flex column */
+  display: flex; 
+  flex-direction: column; 
+}
+
+/* Card Header (Yellow box and label) */
+.frame-102
+{
+  height: 44px;
+  width: 314px;
+  background: #FFFFFF;
+  /* KEY FIX: Use flex to align item-0 and item-label side-by-side */
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  padding-left: 5px; 
+}
+
+.item-0 {
+  width: 34px;
+  height: 48px;
+  background: rgb(233, 213, 213);
+  border-radius: 4px;
+}
+
+.item-label {
+  /* KEY FIX: Remove absolute positioning to prevent overlap */
+  width: auto; 
+  height: auto; 
+  position: static;
+  /* Resetting top/left to ensure proper flow */
+  top: auto; 
+  left: auto; 
+  font-family: "Varela Round", "VAG Rounded Std", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 23px;
+  color: #000000;
+}
+
+/* Card Content Area (Image and Text) */
+.frame-103
+{
+  height: auto; /* KEY FIX: Auto height to flow with content */
+  width: 308px;
+  gap: 10px;
+  background-color: white;
+  position: relative; /* Keep relative for image positioning */
+  z-index: 1;
+}
+
+/* Cover Boxes Wrapper */
+.frame-137
+{
+  height: auto;
+  width: 314px;
+  padding-top:1px ;
+  padding-bottom: 29px;
+  position: relative;
+  /* KEY FIX: Use flex for cover boxes */
+  display: flex; 
+  justify-content: space-between; 
+  gap: 32px; 
+  background-color:#FFFFFF;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+/* Image Container */
+.frame-5 {
+  width: 308px;
+  height: 200px;
+  border-top: 2px solid #0086df;
+  border-right: 2px solid #0086df;
+  border-bottom: 2px solid #0086df;
+  border-left: 12px solid #0086df;
+  overflow: hidden;
+  position: relative;
+}
+
+.frame-image {
+  position: absolute;
+  top: 0; 
+  left: 0; /* Changed from -42px to 0 for better alignment */
+  width: 100%; /* KEY FIX: Use 100% of parent width */
+  height: 100%; /* Use 100% of parent height */
+  object-fit: cover;
+}
+
+/* Question Text Area */
+.frame-5-text {
+  margin: 0;
+  width: 100%; /* KEY FIX: Ensure text takes full width */
+  height: auto;
+  font-family: "Varela Round", "VAG Rounded Std", "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 23px;
+  font-style: italic;
+  color: #000000;
+  padding: 10px; 
+  background-color: #FFFFFF;
+}
+
+/* Individual Cover Boxes */
+.frame-135,
+.frame-136 {
+  flex-grow: 1; /* Key to make them share space equally */
+  width: auto; 
+  height: 182px;
+  background: #ececec;
+  position: relative;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+}
+
+.frame-13x-text {
+  position: static;
+  font-family: "Varela Round", "VAG Rounded Std", "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 23px;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.fullscreen-btn {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.fs-box {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #2f4d8f;
+  border-radius: 2px;
+}
+
+.fs-box::before,
+.fs-box::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 2px;
+  background: #2f4d8f;
+}
+
+.fs-box::before {
+  top: -2px;
+  left: 4px;
+}
+
+.fs-box::after {
+  bottom: -2px;
+  right: 4px;
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .cmi-header {
+    margin-top: 0;
+  }
+
+  .page-content-frame {
+    width: 100%;
+    height: auto;
+    padding: 20px;
+  }
+
+  .outer-frame-shadow {
+    width: 100%;
+    height: auto;
+  }
+
+  .all-content {
+    width: 100%;
+    height: auto;
+    padding: 0 10px 20px 40px;
+  }
+
+  .header-section {
+    width: 100%;
+  }
+
+  .frame-105 {
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap; 
+  }
+
+  .frame-104 {
+    width: 100%; 
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  .frame-102 {
+    width: 100%;
+  }
+
+  .content-placeholder {
+    justify-content: flex-start;
+  }
+
+  .frame-135,
+  .frame-136 {
+    width: calc(50% - 12px);
+  }
+}
+
+@media (max-width: 576px) {
+  .cmi-header {
+    margin-top: 0;
+  }
+
+  .header-text {
+    font-size: 15px;
+  }
+
+  .page-content-frame {
+    padding: 16px;
+  }
+
+  .all-content {
+    padding-left: 24px;
+  }
+
+  .page-h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .section-label {
+    font-size: 14px;
+  }
+
+  .item-label {
+    font-size: 18px;
+  }
+
+
+  .frame-5,
+  .frame-image {
+    width: 100%;
+  }
+
+  .frame-image {
+    left: 0;
+  }
+
+  .frame-135,
+  .frame-136 {
+    width: 100%;
+  }
+}
